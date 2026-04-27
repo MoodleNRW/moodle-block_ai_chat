@@ -232,7 +232,7 @@ export const extractDomElements = () => {
  */
 const getHeadingText = (heading) => {
     const headingClone = heading.cloneNode(true);
-    const helpButtonClone = headingClone.querySelector('a[data-bs-content]');
+    const helpButtonClone = headingClone.querySelector('a[data-content]');
     if (helpButtonClone) {
         helpButtonClone.remove();
     }
@@ -243,7 +243,7 @@ const getHeadingText = (heading) => {
  * Extract page context information from h2 headings with help content.
  *
  * This function searches for h2 elements that contain help buttons with Bootstrap popover
- * data-bs-content attributes and extracts the help text as additional context elements.
+ * data-content attributes and extracts the help text as additional context elements.
  * It uses the shared extractPageDock() method to get documentation links.
  *
  * @param {HTMLElement} contentDiv - The content container to search within
@@ -257,14 +257,14 @@ const extractPageContext = (contentDiv) => {
 
     headings.forEach((heading) => {
         // Look for help buttons with Bootstrap popover data within the heading
-        const helpButton = heading.querySelector('a[data-bs-content]');
+        const helpButton = heading.querySelector('a[data-content]');
 
-        if (helpButton && helpButton.getAttribute('data-bs-content')) {
+        if (helpButton && helpButton.getAttribute('data-content')) {
             // Extract the heading text (without the help button content)
             const headingText = getHeadingText(heading);
 
             // Extract help content from the popover data attribute
-            const rawHelp = helpButton.getAttribute('data-bs-content');
+            const rawHelp = helpButton.getAttribute('data-content');
             let helpText = '';
 
             if (rawHelp) {
@@ -375,9 +375,9 @@ const findHelptextForElement = (element) => {
     for (const container of searchContainers) {
         if (container) {
             // Look for help icons with Bootstrap popover data.
-            const helpAnchor = container.querySelector('a[data-bs-content]');
-            if (helpAnchor?.getAttribute('data-bs-content')) {
-                const rawHelp = helpAnchor.getAttribute('data-bs-content');
+            const helpAnchor = container.querySelector('a[data-content]');
+            if (helpAnchor?.getAttribute('data-content')) {
+                const rawHelp = helpAnchor.getAttribute('data-content');
 
                 // Clean HTML content from the popover to get plain text.
                 const tmpDiv = document.createElement('div');
